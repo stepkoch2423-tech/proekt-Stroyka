@@ -10,3 +10,4 @@ dist/
 TestResults/
 docker-data/
 .vs/
+outputs/
