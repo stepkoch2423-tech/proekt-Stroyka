@@ -4,11 +4,13 @@ import type { LeadPayload, Project, Service, Tender, TenderPayload } from './typ
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:5180'
 
 async function get<T>(path: string, fallback: T): Promise<T> {
+  const controller = new AbortController()
+  const timeout = window.setTimeout(() => controller.abort(), 1800)
   try {
-    const response = await fetch(`${API_URL}${path}`)
+    const response = await fetch(`${API_URL}${path}`, { signal: controller.signal })
     if (!response.ok) throw new Error('API unavailable')
     return await response.json() as T
-  } catch { return fallback }
+  } catch { return fallback } finally { window.clearTimeout(timeout) }
 }
 
 export const getServices = () => get<Service[]>('/api/services', demoServices)
