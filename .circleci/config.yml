@@ -1,0 +1,51 @@
+version: 2.1
+
+jobs:
+  backend:
+    docker:
+      - image: mcr.microsoft.com/dotnet/sdk:8.0
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - v1-dotnet-{{ checksum "backend/Renovation.Api/Renovation.Api.csproj" }}
+            - v1-dotnet-
+      - run:
+          name: Restore backend packages
+          command: dotnet restore backend/Renovation.Api/Renovation.Api.csproj
+      - save_cache:
+          key: v1-dotnet-{{ checksum "backend/Renovation.Api/Renovation.Api.csproj" }}
+          paths:
+            - ~/.nuget/packages
+      - run:
+          name: Build backend
+          command: dotnet build backend/Renovation.Api/Renovation.Api.csproj --no-restore --configuration Release
+      - run:
+          name: Test backend
+          command: dotnet test backend/Renovation.Api.Tests/Renovation.Api.Tests.csproj --configuration Release
+
+  frontend:
+    docker:
+      - image: cimg/node:20.11
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - v1-node-{{ checksum "frontend/package.json" }}
+            - v1-node-
+      - run:
+          name: Install frontend packages
+          command: cd frontend && npm install
+      - save_cache:
+          key: v1-node-{{ checksum "frontend/package.json" }}
+          paths:
+            - frontend/node_modules
+      - run:
+          name: Build frontend
+          command: cd frontend && npm run build
+
+workflows:
+  build-and-validate:
+    jobs:
+      - backend
+      - frontend
