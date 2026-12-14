@@ -47,3 +47,57 @@ main:not(.view-home) [data-screen] { min-height: calc(100vh - 88px); padding-top
 .hero-backdrop { background-image: linear-gradient(90deg, rgba(14,24,20,.95) 0%, rgba(14,24,20,.66) 43%, rgba(14,24,20,.18) 100%), linear-gradient(0deg, rgba(14,24,20,.76), transparent 52%), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1900&q=90'); }
 .intro-section { position: relative; isolation: isolate; }
 .intro-section::before { position: absolute; z-index: -1; content: ''; top: 80px; right: -14vw; width: 46%; height: 430px; opacity: .16; background: linear-gradient(90deg, var(--paper) 0%, rgba(244,241,235,.12) 100%), url('https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1100&q=82') center/cover; border-radius: 0 0 0 170px; pointer-events: none; }
+
+/* Architectural campaign direction: cool city tones, full-bleed photography, and a business-centre style hero. */
+:root { --ink: #14243a; --muted: #6e7b8d; --line: #d4dbe3; --paper: #f2f4f6; --terra: #d77b3f; --sage: #c8d6e1; --deep: #0e1c31; --night: #091426; }
+body { background: var(--paper); }
+.site-header { width: min(1240px, calc(100% - 64px)); height: 96px; border-bottom-color: rgba(255,255,255,.3); }
+.brand { text-transform: uppercase; font-size: 13px; letter-spacing: .12em; }
+.brand-mark { width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.86); border-radius: 0; background: transparent; font-size: 22px; }
+.desktop-nav { gap: 30px; font-size: 10px; text-transform: uppercase; letter-spacing: .07em; }
+.header-phone { font-size: 10px; }
+.header-cta { padding: 13px 17px 12px; border: 1px solid rgba(255,255,255,.75); font-size: 10px; text-transform: uppercase; letter-spacing: .05em; }
+.header-on-page .brand-mark { color: var(--ink); border-color: var(--ink); }
+.header-on-page .header-cta { border-color: var(--ink); }
+.hero-premium { min-height: 100vh; min-height: 820px; background: var(--deep); }
+.hero-backdrop { background-image: linear-gradient(90deg, rgba(6,20,39,.9) 0%, rgba(12,31,56,.64) 44%, rgba(17,37,59,.2) 100%), linear-gradient(0deg, rgba(6,20,39,.72), transparent 58%), url('/images/city-sunset.jpg'); background-position: center; background-size: cover; }
+.hero-content { padding-top: 235px; }
+.hero-content h1 { max-width: 980px; font-size: clamp(58px, 8.8vw, 132px); line-height: .82; letter-spacing: -.035em; text-transform: uppercase; }
+.hero-content h1 em { font-family: 'Manrope', sans-serif; font-style: normal; font-weight: 300; letter-spacing: -.06em; }
+.hero-lead { max-width: 385px; color: rgba(244,247,251,.78); }
+.button { border-radius: 2px; text-transform: uppercase; letter-spacing: .04em; }
+.button-light { color: var(--ink); background: #f8fafc; }
+.hero-scroll { text-transform: uppercase; }
+.hero-facts { gap: 0; margin-top: 125px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.34); }
+.hero-facts span { min-width: 150px; padding-right: 28px; margin-right: 28px; border-right: 1px solid rgba(255,255,255,.28); }
+.hero-facts span:last-child { border-right: 0; }
+.hero-facts b { font-size: 30px; }
+.hero-caption { right: 32px; bottom: 34px; text-transform: uppercase; }
+.intro-section::before { opacity: .22; background: linear-gradient(90deg, var(--paper) 0%, rgba(242,244,246,.18) 100%), url('/images/city-skyward.jpg') center/cover; border-radius: 0; }
+.intro-mark { color: var(--terra); border-color: var(--terra); border-radius: 2px; transform: rotate(-6deg); }
+.numbers-section { background: #162944; }
+.services-premium, .projects-premium, .systems-section, .tenders-premium, .tender-form-premium { background: var(--paper); }
+.section-label { letter-spacing: .17em; }
+.service-line-featured { background: rgba(200,214,225,.54); }
+.service-line:hover { background: rgba(216,225,233,.56); }
+.service-line-icon, .service-line-number, .service-line-meta { color: var(--terra); }
+.project-main { background: var(--deep); }
+.project-main-image { filter: saturate(.82); }
+.project-side-item.active { background: var(--sage); }
+.process-premium { background: #122641; background-image: linear-gradient(90deg, rgba(10,27,49,.96), rgba(18,38,65,.83)), url('/images/brick-quarter.jpg'); background-position: center; background-size: cover; }
+.system-panel-image { background-image: linear-gradient(180deg, transparent, rgba(7,20,38,.5)), url('/images/brick-residence.jpg'); }
+.tenders-premium { background-image: linear-gradient(120deg, rgba(242,244,246,.98), rgba(242,244,246,.82)), url('/images/city-apartments.webp'); background-position: right center; background-size: cover; }
+.estimate-premium { background: #0a172b; }
+.footer-premium { background: #11233d; }
+
+@media (max-width: 560px) {
+  .site-header { width: calc(100% - 32px); height: 74px; }
+  .brand { font-size: 11px; }
+  .header-cta { padding: 10px 11px 9px; font-size: 9px; }
+  .hero-premium { min-height: 760px; }
+  .hero-content { padding-top: 160px; }
+  .hero-content h1 { font-size: clamp(50px, 14vw, 76px); }
+  .hero-facts { margin-top: 80px; }
+  .hero-facts span { min-width: 0; padding-right: 12px; margin-right: 12px; }
+  .hero-facts b { font-size: 22px; }
+}

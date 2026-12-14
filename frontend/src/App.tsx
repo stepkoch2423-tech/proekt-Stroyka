@@ -6,6 +6,7 @@ const money = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 })
 const formatPrice = (value: number) => `${money.format(value)} ₽`
 const formatDate = (value: string) => new Date(value).toLocaleDateString('ru-RU', { day: '2-digit', month: 'short' })
 type View = 'home' | 'services' | 'projects' | 'process' | 'tenders' | 'estimate' | 'tender-form'
+const localProjectImages = ['/images/city-apartments.webp', '/images/brick-residence.jpg', '/images/brick-quarter.jpg']
 const viewFromHash = (): View => {
   const value = window.location.hash.replace('#', '') as View
   return ['services', 'projects', 'process', 'tenders', 'estimate', 'tender-form'].includes(value) ? value : 'home'
@@ -47,6 +48,7 @@ function App() {
   const filteredServices = services.filter(service => serviceFilter === 'Все' || service.category === serviceFilter)
   const filteredTenders = tenders.filter(tender => tenderFilter === 'Все' || tender.propertyType === tenderFilter)
   const heroProject = projects[activeProject] ?? projects[0]
+  const heroProjectImage = localProjectImages[activeProject] ?? heroProject?.imageUrl
 
   async function handleLead(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -83,13 +85,13 @@ function App() {
       <section className="hero-premium" data-screen="home">
         <div className="hero-backdrop" aria-hidden="true" />
         <div className="hero-content page-width">
-          <SectionLabel index="00" light>Ремонт с человеческим лицом</SectionLabel>
-          <h1>Дом — это<br /><em>сценарий</em><br />вашей жизни.</h1>
-          <p className="hero-lead">Проектируем и создаём пространства, в которых удобно жить, работать, собирать друзей и просто быть собой.</p>
-          <div className="hero-actions"><a className="button button-light" href="#estimate">Рассказать о проекте <Arrow /></a><a className="hero-scroll" href="#intro"><span className="scroll-line" /> Листайте вниз</a></div>
+          <SectionLabel index="01" light>Ремонт и архитектура</SectionLabel>
+          <h1>Создаём<br /><em>пространства</em><br />для жизни.</h1>
+          <p className="hero-lead">Ремонт квартир, домов и коммерческих объектов с одной командой, прозрачным бюджетом и вниманием к каждой детали.</p>
+          <div className="hero-actions"><a className="button button-light" href="#estimate">Обсудить проект <Arrow /></a><a className="hero-scroll" href="#projects"><span className="scroll-line" /> Смотреть проекты</a></div>
           <div className="hero-facts"><span><b>8</b><small>лет в ремонте</small></span><span><b>240+</b><small>сданных проектов</small></span><span><b>4,9</b><small>средняя оценка</small></span></div>
         </div>
-        <div className="hero-caption"><span>01</span><span>ПРОСТРАНСТВО<br />ДЛЯ ЖИЗНИ</span></div>
+        <div className="hero-caption"><span>01</span><span>КВАРТИРЫ · ДОМА<br />КОММЕРЧЕСКИЕ ПРОСТРАНСТВА</span></div>
       </section>
 
       <section className="intro-section page-width" id="intro" data-screen="home"><div className="intro-mark">РД</div><div className="intro-copy"><SectionLabel index="01">О проекте</SectionLabel><h2>Ремонт — это не про стены.<br /><em>Это про то, что между ними.</em></h2><p>Мы соединяем архитектуру, инженерные решения и детали, которые делают дом вашим. Один подрядчик, прозрачная смета и команда, которая остаётся рядом до последнего светильника.</p><a className="text-link" href="#process">Узнать, как мы работаем <Arrow /></a></div></section>
@@ -98,7 +100,7 @@ function App() {
 
       <section className="services-premium page-width" id="services" data-screen="services"><div className="section-headline"><div><SectionLabel index="02">Направления</SectionLabel><h2>Собираем ремонт<br /><em>целиком.</em></h2></div><p>От первой планировки до тёплого света в прихожей — одна команда и один ответственный за результат.</p></div><div className="filter-row premium-filters" role="tablist" aria-label="Категории услуг">{serviceCategories.map(category => <button key={category} className={serviceFilter === category ? 'filter active' : 'filter'} onClick={() => setServiceFilter(category)}>{category}</button>)}</div><div className="service-directory">{filteredServices.map((service, index) => <article className={`service-line ${index === 0 ? 'service-line-featured' : ''}`} key={service.id}><span className="service-line-number">0{index + 1}</span><span className="service-line-icon">{service.icon}</span><div className="service-line-copy"><h3>{service.title}</h3><p>{service.description}</p></div><div className="service-line-meta"><span>от {formatPrice(service.priceFrom)}</span><small>{service.duration}</small></div><a className="service-line-arrow" href="#estimate" aria-label={`Выбрать услугу ${service.title}`}><Arrow /></a></article>)}</div></section>
 
-      <section className="projects-premium page-width" id="projects" data-screen="projects"><div className="section-headline"><div><SectionLabel index="03">Реализованные проекты</SectionLabel><h2>Места, где<br /><em>живут истории.</em></h2></div><p>Не повторяем один интерьер дважды. Слушаем людей, изучаем привычки и создаём пространство под конкретную жизнь.</p></div><div className="project-showcase"><div className="project-main"><div className="project-main-image" style={{ backgroundImage: heroProject ? `linear-gradient(180deg, transparent 38%, rgba(15, 25, 22, .78)), url(${heroProject.imageUrl})` : undefined }} /><div className="project-main-content"><span>{heroProject?.category} · {heroProject?.area}</span><h3>{heroProject?.title}</h3><p>{heroProject?.location} &nbsp; / &nbsp; {heroProject?.duration}</p></div><div className="project-counter"><b>0{activeProject + 1}</b> / 0{Math.max(projects.length, 3)}</div></div><div className="project-side-list">{projects.map((project, index) => <button className={`project-side-item ${index === activeProject ? 'active' : ''}`} key={project.id} onClick={() => setActiveProject(index)}><span>0{index + 1}</span><span>{project.title}</span><Arrow /></button>)}</div></div></section>
+      <section className="projects-premium page-width" id="projects" data-screen="projects"><div className="section-headline"><div><SectionLabel index="03">Реализованные проекты</SectionLabel><h2>Архитектура,<br /><em>в которой живут.</em></h2></div><p>Собираем выразительные пространства из света, фактуры и точной инженерии — для частной жизни и большого города.</p></div><div className="project-showcase"><div className="project-main"><div className="project-main-image" style={{ backgroundImage: heroProject ? `linear-gradient(180deg, transparent 28%, rgba(10, 18, 35, .88)), url(${heroProjectImage})` : undefined }} /><div className="project-main-content"><span>{heroProject?.category} · {heroProject?.area}</span><h3>{heroProject?.title}</h3><p>{heroProject?.location} &nbsp; / &nbsp; {heroProject?.duration}</p></div><div className="project-counter"><b>0{activeProject + 1}</b> / 0{Math.max(projects.length, 3)}</div></div><div className="project-side-list">{projects.map((project, index) => <button className={`project-side-item ${index === activeProject ? 'active' : ''}`} key={project.id} onClick={() => setActiveProject(index)}><span>0{index + 1}</span><span>{project.title}</span><Arrow /></button>)}</div></div></section>
 
       <section className="process-premium" id="process" data-screen="process"><div className="page-width"><div className="section-headline section-headline-light"><div><SectionLabel index="04" light>Наш подход</SectionLabel><h2>Спокойный процесс.<br /><em>Красивый результат.</em></h2></div><p>Вы всегда понимаете, где мы находимся, сколько это стоит и что произойдёт дальше.</p></div><div className="process-timeline"><article><span>01</span><div><h3>Слушаем</h3><p>Разбираемся в вашем ритме жизни, пожеланиях и настоящих задачах пространства.</p></div></article><article><span>02</span><div><h3>Проектируем</h3><p>Собираем планировки, материалы и визуальный образ в одну понятную систему.</p></div></article><article><span>03</span><div><h3>Реализуем</h3><p>Координируем команду и держим сроки, бюджет и качество под контролем.</p></div></article></div></div></section>
 
